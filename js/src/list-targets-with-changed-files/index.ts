@@ -216,7 +216,7 @@ export const run = async (input: Input): Promise<Result> => {
       {
         env: {
           ...process.env,
-          GITHUB_TOKEN: input.githubToken,
+          GITHUB_TOKEN: lib.getGitHubToken(input.githubToken),
         },
       },
     );
@@ -240,7 +240,7 @@ export const run = async (input: Input): Promise<Result> => {
       {
         env: {
           ...process.env,
-          GITHUB_TOKEN: input.githubToken,
+          GITHUB_TOKEN: lib.getGitHubToken(input.githubToken),
         },
       },
     );

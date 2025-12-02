@@ -6,6 +6,11 @@ if [ "${TFACTION_DEBUG:-}" = true ]; then
 	set -x
 fi
 
+# Use TFACTION_GITHUB_TOKEN if set, otherwise fall back to GITHUB_TOKEN
+if [ -n "${TFACTION_GITHUB_TOKEN:-}" ]; then
+	export GITHUB_TOKEN="$TFACTION_GITHUB_TOKEN"
+fi
+
 filename=tfplan.binary
 artifact_name=terraform_plan_file_${TFACTION_TARGET//\//__}
 branch=$CI_INFO_HEAD_REF

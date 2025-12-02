@@ -2,6 +2,7 @@ import * as exec from "@actions/exec";
 import * as core from "@actions/core";
 import * as github from "@actions/github";
 import * as path from "path";
+import { getGitHubToken } from "../lib";
 
 type Inputs = {
   workingDirectory: string;
@@ -97,7 +98,7 @@ export const run = async (inputs: Inputs): Promise<void> => {
     cwd: inputs.workingDirectory,
     env: {
       ...process.env,
-      GITHUB_TOKEN: inputs.githubTokenForTflintInit,
+      GITHUB_TOKEN: getGitHubToken(inputs.githubTokenForTflintInit),
     },
   });
   core.endGroup();
@@ -199,7 +200,7 @@ export const run = async (inputs: Inputs): Promise<void> => {
         {
           env: {
             ...process.env,
-            GITHUB_TOKEN: inputs.githubTokenForFix,
+            GITHUB_TOKEN: getGitHubToken(inputs.githubTokenForFix),
           },
         },
       );
@@ -221,7 +222,7 @@ ${table}`;
       input: Buffer.from(githubCommentTemplate),
       env: {
         ...process.env,
-        GITHUB_TOKEN: inputs.githubToken,
+        GITHUB_TOKEN: getGitHubToken(inputs.githubToken),
       },
     });
   }

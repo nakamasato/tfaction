@@ -567,3 +567,28 @@ export const checkDriftDetectionEnabled = (
   }
   return cfg.drift_detection?.enabled ?? false;
 };
+
+/**
+ * Get GitHub token with fallback logic.
+ * Prioritizes TFACTION_GITHUB_TOKEN over GITHUB_TOKEN, similar to tfcmt's approach.
+ */
+export const getGitHubToken = (providedToken?: string): string => {
+  // If token is explicitly provided, use it
+  if (providedToken) {
+    return providedToken;
+  }
+
+  // Check TFACTION_GITHUB_TOKEN first
+  const tfactionToken = process.env.TFACTION_GITHUB_TOKEN;
+  if (tfactionToken) {
+    return tfactionToken;
+  }
+
+  // Fall back to GITHUB_TOKEN
+  const githubToken = process.env.GITHUB_TOKEN;
+  if (githubToken) {
+    return githubToken;
+  }
+
+  throw new Error("GitHub token is missing. Please set either TFACTION_GITHUB_TOKEN or GITHUB_TOKEN environment variable.");
+};

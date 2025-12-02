@@ -6,6 +6,11 @@ if [ "${TFACTION_DEBUG:-}" = true ]; then
 	set -x
 fi
 
+# Use TFACTION_GITHUB_TOKEN if set, otherwise fall back to GITHUB_TOKEN
+if [ -n "${TFACTION_GITHUB_TOKEN:-}" ]; then
+	export GITHUB_TOKEN="$TFACTION_GITHUB_TOKEN"
+fi
+
 if [ -n "${TFACTION_DRIFT_ISSUE_NUMBER:-}" ]; then
 	export TFCMT_CONFIG=$GITHUB_ACTION_PATH/tfcmt-drift.yaml
 fi

@@ -9,6 +9,11 @@ if [ "${TFACTION_DEBUG:-}" = true ]; then
 	set -x
 fi
 
+# Use TFACTION_GITHUB_TOKEN if set, otherwise fall back to GITHUB_TOKEN
+if [ -n "${TFACTION_GITHUB_TOKEN:-}" ]; then
+	export GITHUB_TOKEN="$TFACTION_GITHUB_TOKEN"
+fi
+
 # shellcheck disable=SC2016
 body=$(gh api graphql -q '.data.repository.issue.comments.nodes[0].body' -F owner="$TFACTION_DRIFT_ISSUE_REPO_OWNER" -F name="$TFACTION_DRIFT_ISSUE_REPO_NAME" -F issueNumber="$TFACTION_DRIFT_ISSUE_NUMBER" -f query='
 	query($name: String!, $owner: String!, $issueNumber: Int!) {
